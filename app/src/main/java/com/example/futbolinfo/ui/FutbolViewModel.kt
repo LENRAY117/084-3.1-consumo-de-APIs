@@ -8,6 +8,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.futbolinfo.data.ClienteApi
 import com.example.futbolinfo.data.Equipo
 import com.example.futbolinfo.data.Partido
+import com.example.futbolinfo.R
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -17,22 +18,29 @@ import java.io.IOException
 sealed interface Estado<out T> {
     data object Cargando : Estado<Nothing>
     data class Exito<T>(val datos: T) : Estado<T>
-    data class Error(val mensaje: String) : Estado<Nothing>
+    data class Error(val mensajeRes: Int, val argumentos: Array<Any> = emptyArray()) : Estado<Nothing>
 }
 
 data class Partidos(val ultimo: Partido?, val proximo: Partido?)
 
-// Nombre visible -> nombre que espera la API
+data class Liga(
+    val nombre: String,
+    val clave: String,
+    val id: String
+)
+
 val LIGAS = listOf(
-    "Liga MX" to "Mexican Primera League",
-    "Premier League" to "English Premier League",
-    "La Liga" to "Spanish La Liga",
-    "Serie A" to "Italian Serie A",
-    "Bundesliga" to "German Bundesliga"
+    Liga("Liga MX", "Mexican Primera League", "4350"),
+    Liga("Premier League", "English Premier League", "4328"),
+    Liga("La Liga", "Spanish La Liga", "4335"),
+    Liga("Serie A", "Italian Serie A", "4332"),
+    Liga("Bundesliga", "German Bundesliga", "4331")
 )
 
 class FutbolViewModel : ViewModel() {
-    var liga by mutableStateOf(LIGAS.first().second)
+    var liga by mutableStateOf<String?>(null)
+        private set
+    var escudosLiga by mutableStateOf<Map<String, String>>(emptyMap())
         private set
     var equipos by mutableStateOf<Estado<List<Equipo>>>(Estado.Cargando)
         private set
@@ -44,7 +52,26 @@ class FutbolViewModel : ViewModel() {
     private var tareaEquipos: Job? = null
     private var tareaPartidos: Job? = null
 
-    init { cargarEquipos(liga) }
+    init {
+        cargarEscudosLigas()
+    }
+
+    private fun cargarEscudosLigas() {
+        viewModelScope.launch {
+            val escudos = mutableMapOf<String, String>()
+            for (ligaInfo in LIGAS) {
+                try {
+                    val badge = ClienteApi.api.detallesLiga(ligaInfo.id).leagues
+                        ?.firstOrNull()
+                        ?.strBadge
+                    if (!badge.isNullOrBlank()) escudos[ligaInfo.clave] = badge
+                } catch (_: Exception) {
+                    // Una liga sin imagen no debe impedir la carga de las demás.
+                }
+            }
+            escudosLiga = escudos
+        }
+    }
 
     fun cargarEquipos(nuevaLiga: String) {
         liga = nuevaLiga
@@ -53,12 +80,12 @@ class FutbolViewModel : ViewModel() {
         tareaEquipos = viewModelScope.launch {
             equipos = try {
                 val lista = ClienteApi.api.equiposDeLiga(nuevaLiga).teams.orEmpty()
-                if (lista.isEmpty()) Estado.Error("No se encontraron equipos")
+                if (lista.isEmpty()) Estado.Error(R.string.no_teams_found)
                 else Estado.Exito(lista)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                Estado.Error(mensajeDe(e))
+                mensajeDe(e)
             }
         }
     }
@@ -79,17 +106,23 @@ class FutbolViewModel : ViewModel() {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                Estado.Error(mensajeDe(e))
+                mensajeDe(e)
             }
         }
     }
 
     fun regresar() { seleccionado = null }
 
+    fun regresarLigas() {
+        tareaEquipos?.cancel()
+        liga = null
+        equipos = Estado.Cargando
+    }
+
     private fun mensajeDe(e: Exception) = when {
-        e is IOException -> "Sin conexión a internet"
-        e is HttpException && e.code() == 429 -> "Demasiadas consultas, espera un minuto"
-        e is HttpException -> "Error del servidor (${e.code()})"
-        else -> "No se pudo leer la respuesta"
+        e is IOException -> Estado.Error(R.string.no_internet)
+        e is HttpException && e.code() == 429 -> Estado.Error(R.string.too_many_requests)
+        e is HttpException -> Estado.Error(R.string.server_error, arrayOf(e.code()))
+        else -> Estado.Error(R.string.read_response_error)
     }
 }

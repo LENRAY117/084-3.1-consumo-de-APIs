@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_name">084 Fútbol Info</string>
+    <string name="tagline">TODO EL FÚTBOL, EN UN SOLO LUGAR</string>
+    <string name="choose_league">Elige una liga</string>
+    <string name="choose_league_description">Selecciona una competición para ver sus equipos.</string>
+    <string name="view_teams">Ver equipos</string>
+    <string name="change_league">Cambiar liga</string>
+    <string name="available_teams">Equipos disponibles</string>
+    <string name="back_to_leagues">Volver a las ligas</string>
+    <string name="team_profile">Perfil del equipo</string>
+    <string name="club_data">Datos del club</string>
+    <string name="founded">FUNDADO</string>
+    <string name="capacity">CAPACIDAD</string>
+    <string name="stadium">ESTADIO</string>
+    <string name="location">UBICACIÓN</string>
+    <string name="matches">Partidos</string>
+    <string name="last_home_match">Último partido en casa</string>
+    <string name="next_home_match">Próximo partido en casa</string>
+    <string name="about_club">Sobre el club</string>
+    <string name="no_match_information">Sin información disponible</string>
+    <string name="score">Marcador</string>
+    <string name="view_profile_matches">Ver perfil y partidos</string>
+    <string name="no_data">Sin dato</string>
+    <string name="retry">Reintentar</string>
+    <string name="team_badge">Escudo de %1$s</string>
+    <string name="no_teams_found">No se encontraron equipos</string>
+    <string name="no_internet">Sin conexión a internet</string>
+    <string name="too_many_requests">Demasiadas consultas, espera un minuto</string>
+    <string name="server_error">Error del servidor (%1$d)</string>
+    <string name="read_response_error">No se pudo leer la respuesta</string>
+</resources>

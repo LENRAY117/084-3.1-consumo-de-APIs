@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_name">084 Football Info</string>
+    <string name="tagline">ALL FOOTBALL, ONE PLACE</string>
+    <string name="choose_league">Choose a league</string>
+    <string name="choose_league_description">Select a competition to see its teams.</string>
+    <string name="view_teams">View teams</string>
+    <string name="change_league">Change league</string>
+    <string name="available_teams">Available teams</string>
+    <string name="back_to_leagues">Back to leagues</string>
+    <string name="team_profile">Team profile</string>
+    <string name="club_data">Club details</string>
+    <string name="founded">FOUNDED</string>
+    <string name="capacity">CAPACITY</string>
+    <string name="stadium">STADIUM</string>
+    <string name="location">LOCATION</string>
+    <string name="matches">Matches</string>
+    <string name="last_home_match">Last home match</string>
+    <string name="next_home_match">Next home match</string>
+    <string name="about_club">About the club</string>
+    <string name="no_match_information">No information available</string>
+    <string name="score">Score</string>
+    <string name="view_profile_matches">View profile and matches</string>
+    <string name="no_data">No data</string>
+    <string name="retry">Retry</string>
+    <string name="team_badge">Badge of %1$s</string>
+    <string name="no_teams_found">No teams found</string>
+    <string name="no_internet">No internet connection</string>
+    <string name="too_many_requests">Too many requests, wait one minute</string>
+    <string name="server_error">Server error (%1$d)</string>
+    <string name="read_response_error">Could not read the response</string>
+</resources>

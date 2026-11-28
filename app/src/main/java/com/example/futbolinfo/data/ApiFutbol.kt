@@ -10,6 +10,9 @@ interface ApiFutbol {
     @GET("search_all_teams.php")
     suspend fun equiposDeLiga(@Query("l") liga: String): RespuestaEquipos
 
+    @GET("lookupleague.php")
+    suspend fun detallesLiga(@Query("id") idLiga: String): RespuestaLiga
+
     @GET("eventsnext.php")
     suspend fun proximosPartidos(@Query("id") idEquipo: String): RespuestaProximos
 
